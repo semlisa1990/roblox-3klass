@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLOCK5 — Игровая студия</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:     #0d0f1a;
+  --blue:   #2563eb;
+  --blue2:  #3b82f6;
+  --red:    #ef4444;
+  --red2:   #f87171;
+  --yellow: #fbbf24;
+  --green:  #22c55e;
+  --purple: #a855f7;
+  --cyan:   #06b6d4;
+  --white:  #f8fafc;
+  --muted:  #94a3b8;
+  --card:   #131625;
+  --card2:  #1a1e32;
+  --border: rgba(59,130,246,0.2);
+  --pix:    'Fredoka One', cursive;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:'Nunito',sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* ── PIXEL GRID BG ── */
+body::before {
+  content:'';
+  position:fixed; inset:0; z-index:0;
+  background-image:
+    linear-gradient(rgba(37,99,235,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37,99,235,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events:none;
+}
+
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:rgba(13,15,26,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 2px solid var(--border);
+  padding: 0 48px; height:64px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+
+.nav-logo {
+  display:flex; align-items:center; gap:12px;
+  text-decoration:none;
+}
+.logo-block {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:3px; width:36px; height:36px;
+}
+.logo-block span {
+  display:block; border-radius:3px;
+}
+.lb1 { background:var(--blue); }
+.lb2 { background:var(--red); }
+.lb3 { background:var(--yellow); }
+.lb4 { background:var(--green); }
+
+.logo-name {
+  font-family: var(--pix);
+  font-size:26px; color:var(--white); letter-spacing:2px;
+}
+.logo-name span { color:var(--blue2); }
+
+.nav-links { display:flex; gap:24px; list-style:none; align-items:center; }
+.nav-links a {
+  color:var(--muted); text-decoration:none;
+  font-size:14px; font-weight:700;
+  transition:color .3s;
+}
+.nav-links a:hover { color:var(--blue2); }
+.nav-cta {
+  background:var(--blue) !important; color:var(--white) !important;
+  padding:9px 20px; border-radius:8px; font-weight:800 !important;
+}
+.nav-cta:hover { background:var(--blue2) !important; }
+
+/* ── HERO ── */
+.hero {
+  min-height:100vh;
+  padding: 64px 48px 0;
+  display:flex; align-items:center; justify-content:center;
+  text-align:center;
+  position:relative; z-index:1;
+  overflow:hidden;
+}
+
+.hero-glow {
+  position:absolute;
+  width:600px; height:600px; border-radius:50%;
+  background:radial-gradient(circle, rgba(37,99,235,0.15) 0%, transparent 65%);
+  top:50%; left:50%; transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+
+.hero-content { position:relative; z-index:2; max-width:800px; }
+
+.hero-badge {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(37,99,235,0.15);
+  border:1.5px solid rgba(37,99,235,0.4);
+  color:var(--blue2);
+  font-size:11px; font-weight:800; letter-spacing:.18em; text-transform:uppercase;
+  padding:7px 16px; border-radius:50px; margin-bottom:28px;
+  animation: badgePop .6s ease both;
+}
+
+@keyframes badgePop {
+  from { opacity:0; transform:translateY(-12px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.hero h1 {
+  font-family: var(--pix);
+  font-size: clamp(52px,10vw,110px);
+  line-height:1.0; margin-bottom:8px;
+  animation: titleIn .8s .1s ease both;
+}
+@keyframes titleIn {
+  from { opacity:0; transform:translateY(24px) scale(.96); }
+  to   { opacity:1; transform:translateY(0) scale(1); }
+}
+
+.hero h1 .b { color:var(--blue2); }
+.hero h1 .r { color:var(--red); }
+
+.hero-sub {
+  font-family: var(--pix);
+  font-size: clamp(14px,2.5vw,22px);
+  color:var(--muted); letter-spacing:.12em;
+  margin-bottom:28px;
+  animation: titleIn .8s .2s ease both;
+}
+
+.hero-desc {
+  font-size:16px; color:var(--muted); line-height:1.8;
+  max-width:540px; margin:0 auto 40px;
+  animation: titleIn .8s .3s ease both;
+}
+
+.hero-btns {
+  display:flex; gap:14px; justify-content:center; flex-wrap:wrap;
+  margin-bottom:60px;
+  animation: titleIn .8s .4s ease both;
+}
+
+.btn-primary {
+  background:var(--blue); color:var(--white); text-decoration:none;
+  padding:14px 32px; border-radius:10px; font-size:15px; font-weight:800;
+  font-family:var(--pix); letter-spacing:.5px;
+  box-shadow:0 0 24px rgba(37,99,235,0.4);
+  transition:all .3s;
+}
+.btn-primary:hover { background:var(--blue2); transform:translateY(-2px); box-shadow:0 0 32px rgba(59,130,246,.5); }
+
+.btn-secondary {
+  background:transparent; color:var(--red); text-decoration:none;
+  padding:14px 32px; border-radius:10px; font-size:15px; font-weight:800;
+  font-family:var(--pix); letter-spacing:.5px;
+  border:2px solid var(--red);
+  transition:all .3s;
+}
+.btn-secondary:hover { background:rgba(239,68,68,0.1); transform:translateY(-2px); }
+
+/* Pixel cubes floating */
+.cubes { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.cube {
+  position:absolute;
+  border-radius:6px;
+  animation:floatCube linear infinite;
+  opacity:.5;
+}
+@keyframes floatCube {
+  0%   { transform:translateY(0) rotate(0deg); opacity:.5; }
+  50%  { opacity:.8; }
+  100% { transform:translateY(-120vh) rotate(360deg); opacity:0; }
+}
+
+/* Stats */
+.hero-stats {
+  display:flex; gap:48px; justify-content:center;
+  animation: titleIn .8s .5s ease both;
+}
+.stat-num {
+  font-family:var(--pix); font-size:36px; color:var(--blue2); line-height:1;
+  margin-bottom:4px;
+}
+.stat-lbl { font-size:12px; color:var(--muted); font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+
+/* ── STRIP ── */
+.strip {
+  background:var(--blue); padding:12px 48px;
+  display:flex; justify-content:center; gap:48px; flex-wrap:wrap;
+  position:relative; z-index:1;
+}
+.strip-item { display:flex; align-items:center; gap:8px; color:rgba(255,255,255,0.9); font-size:13px; font-weight:800; font-family:var(--pix); letter-spacing:1px; }
+
+/* ── SECTIONS ── */
+section { position:relative; z-index:1; }
+.si { max-width:1100px; margin:0 auto; padding:100px 48px; }
+
+.sec-tag {
+  font-size:10px; font-weight:800; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--blue2); margin-bottom:12px;
+}
+.sec-title {
+  font-family:var(--pix); font-size:clamp(28px,4vw,48px);
+  color:var(--white); line-height:1.1; margin-bottom:14px;
+}
+.sec-title span { color:var(--red); }
+.sec-desc { font-size:15px; color:var(--muted); line-height:1.8; max-width:520px; }
+
+/* ── GAMES GRID ── */
+.games-s { background:var(--card); }
+
+.games-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:20px; margin-top:52px;
+}
+
+.game-card {
+  background:var(--card2);
+  border:2px solid transparent;
+  border-radius:16px; overflow:hidden;
+  transition:all .35s;
+  position:relative;
+}
+.game-card:hover { border-color:var(--blue2); transform:translateY(-6px); box-shadow:0 16px 48px rgba(37,99,235,.2); }
+
+.game-thumb {
+  height:200px; position:relative;
+  display:flex; align-items:center; justify-content:center;
+  font-size:64px; overflow:hidden;
+}
+.game-thumb.c1 { background:linear-gradient(135deg,#1e3a8a,#1d4ed8); }
+.game-thumb.c2 { background:linear-gradient(135deg,#7f1d1d,#dc2626); }
+.game-thumb.c3 { background:linear-gradient(135deg,#14532d,#16a34a); }
+.game-thumb.c4 { background:linear-gradient(135deg,#581c87,#9333ea); }
+.game-thumb.c5 { background:linear-gradient(135deg,#713f12,#ca8a04); }
+
+/* Video/gif slot */
+.game-video-slot {
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; display:none; border:0;
+}
+.game-video-slot.show { display:block; }
+
+.youtube-video-slot {
+  transform:scale(1.2);
+  transform-origin:center;
+}
+
+.game-play-btn {
+  position:absolute;
+  width:52px; height:52px; border-radius:50%;
+  background:rgba(255,255,255,0.18);
+  backdrop-filter:blur(8px);
+  border:2px solid rgba(255,255,255,0.35);
+  display:flex; align-items:center; justify-content:center;
+  font-size:20px;
+  transition:all .3s; cursor:pointer;
+}
+.game-play-btn:hover { background:rgba(255,255,255,0.3); transform:scale(1.1); }
+
+.game-num {
+  position:absolute; top:10px; left:10px;
+  font-family:var(--pix); font-size:11px;
+  background:rgba(0,0,0,0.6); color:var(--white);
+  padding:4px 10px; border-radius:50px; letter-spacing:1px;
+}
+
+.game-body { padding:18px; }
+.game-tag { font-size:9px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--blue2); margin-bottom:6px; }
+.game-name { font-family:var(--pix); font-size:18px; color:var(--white); margin-bottom:8px; }
+.game-desc { font-size:12px; color:var(--muted); line-height:1.6; margin-bottom:14px; }
+
+.game-footer { display:flex; justify-content:space-between; align-items:center; }
+.game-author { font-size:11px; color:var(--muted); }
+.game-author strong { color:var(--white); }
+.game-link {
+  background:rgba(37,99,235,0.15);
+  border:1px solid var(--border);
+  color:var(--blue2); text-decoration:none;
+  font-size:11px; font-weight:800; font-family:var(--pix);
+  padding:6px 14px; border-radius:6px;
+  transition:all .3s;
+}
+.game-link:hover { background:var(--blue); color:var(--white); }
+
+/* Upload hint */
+.upload-hint {
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  margin-top:8px; padding:8px;
+  background:rgba(37,99,235,0.06); border-radius:8px;
+  font-size:11px; color:var(--muted);
+  border: 1px dashed var(--border);
+}
+
+/* ── TEAM ── */
+.team-s { background:var(--bg); }
+
+.team-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr));
+  gap:16px; margin-top:52px;
+}
+
+.team-card {
+  background:var(--card2);
+  border:2px solid var(--border);
+  border-radius:16px; overflow:hidden;
+  transition:all .35s; text-align:center;
+}
+.team-card:hover { border-color:var(--blue2); transform:translateY(-4px); box-shadow:0 10px 32px rgba(37,99,235,.15); }
+
+.team-photo {
+  height:150px;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center; gap:6px;
+  position:relative;
+}
+.team-photo .emoji { font-size:48px; }
+.team-photo-hint { font-size:10px; color:var(--muted); letter-spacing:.06em; }
+/* <img src="..."> goes here */
+
+.team-body { padding:16px; }
+.team-name { font-family:var(--pix); font-size:16px; color:var(--white); margin-bottom:4px; }
+.team-role {
+  font-size:9px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+  padding:3px 10px; border-radius:50px; display:inline-block; margin-bottom:10px;
+}
+.r1 { background:rgba(37,99,235,.15); color:var(--blue2); }
+.r2 { background:rgba(239,68,68,.15); color:var(--red2); }
+.r3 { background:rgba(34,197,94,.15); color:var(--green); }
+.r4 { background:rgba(168,85,247,.15); color:var(--purple); }
+.r5 { background:rgba(251,191,36,.15); color:var(--yellow); }
+.team-desc { font-size:11px; color:var(--muted); line-height:1.55; }
+
+/* ── ABOUT ── */
+.about-s { background:var(--card); }
+
+.about-inner {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:72px; align-items:center;
+}
+
+.about-visual {
+  background:var(--card2); border:2px solid var(--border);
+  border-radius:20px; padding:40px;
+  text-align:center; position:relative; overflow:hidden;
+}
+.about-visual::before {
+  content:'🎮';
+  position:absolute; font-size:180px; opacity:.06;
+  bottom:-30px; right:-20px;
+}
+.about-logo-big {
+  display:flex; justify-content:center; margin-bottom:20px;
+}
+.big-logo-block {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:6px; width:80px; height:80px;
+}
+.big-logo-block span { display:block; border-radius:6px; }
+
+.about-title { font-family:var(--pix); font-size:28px; color:var(--white); margin-bottom:8px; }
+.about-sub { font-size:13px; color:var(--muted); }
+
+.about-text p { font-size:15px; color:var(--muted); line-height:1.85; margin-bottom:14px; }
+
+.vals { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:24px; }
+.val {
+  background:var(--card2); border:1.5px solid var(--border);
+  border-radius:12px; padding:16px;
+  display:flex; gap:10px;
+}
+.val-icon { font-size:22px; flex-shrink:0; }
+.val-title { font-size:13px; font-weight:800; color:var(--white); margin-bottom:3px; }
+.val-desc { font-size:11px; color:var(--muted); line-height:1.5; }
+
+/* ── FOOTER ── */
+footer {
+  background:var(--card); border-top:2px solid var(--border);
+  padding:32px 48px;
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;
+  position:relative; z-index:1;
+}
+.footer-logo { display:flex; align-items:center; gap:10px; }
+.footer-logo-block { display:grid; grid-template-columns:1fr 1fr; gap:3px; width:28px; height:28px; }
+.footer-logo-block span { display:block; border-radius:2px; }
+.footer-name { font-family:var(--pix); font-size:18px; letter-spacing:2px; }
+.footer-name span { color:var(--blue2); }
+footer p { font-size:12px; color:var(--muted); }
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav { padding:0 16px; }
+  .nav-links { display:none; }
+  .si { padding:72px 20px; }
+  .hero { padding:64px 20px 0; }
+  .about-inner { grid-template-columns:1fr; gap:32px; }
+  .vals { grid-template-columns:1fr; }
+  .strip { gap:16px; padding:12px 20px; }
+  footer { padding:24px 20px; flex-direction:column; text-align:center; }
+}
+@media(max-width:600px){
+  .games-grid { grid-template-columns:1fr; }
+  .team-grid { grid-template-columns:repeat(2,1fr); }
+  .hero-stats { gap:24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-block">
+      <span class="lb1"></span><span class="lb2"></span>
+      <span class="lb3"></span><span class="lb4"></span>
+    </div>
+    <span class="logo-name">BLOCK<span>5</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#games">Игры</a></li>
+    <li><a href="#team">Команда</a></li>
+    <li><a href="#about">О нас</a></li>
+    <li><a href="#games" class="nav-cta">🎮 Играть</a></li>
+  </ul>
+</nav>
+
+<!-- FLOATING CUBES -->
+<div class="cubes" id="cubes"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🎮 Школьный IT-стартап · 3 класс · Батуми · 2026</div>
+    <h1 class="b">BLOCK</h1>
+    <h1 class="r">STUDIO</h1>
+    <div class="hero-sub">BLOCK5 GAME STUDIO</div>
+    <p class="hero-desc">Мы - пятеро разработчиков из 3 класса. Создаем игры на Roblox, которые нравятся всем!</p>
+    <div class="hero-btns">
+      <a href="#games" class="btn-primary">▶ Смотреть игры</a>
+      <a href="#team" class="btn-secondary">👾 Наша команда</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">5</div><div class="stat-lbl">Разработчиков</div></div>
+      <div><div class="stat-num">5</div><div class="stat-lbl">Игр сделано</div></div>
+      <div><div class="stat-num">2026</div><div class="stat-lbl">Год основания</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-item">🎮 ROBLOX</div>
+  <div class="strip-item">👾 5 ИГР</div>
+  <div class="strip-item">🏫 3 КЛАСС</div>
+  <div class="strip-item">🏙 БАТУМИ</div>
+  <div class="strip-item">🚀 СТАРТАП</div>
+</div>
+
+<!-- GAMES -->
+<section class="games-s" id="games">
+  <div class="si">
+    <div class="sec-tag">Наши игры</div>
+    <h2 class="sec-title">5 игр на <span>Roblox</span> 🎮</h2>
+    <p class="sec-desc">Каждую игру сделал один из нас. Нажми ▶ чтобы посмотреть фрагмент!</p>
+
+    <div class="games-grid">
+
+      <!-- Game 1 -->
+      <div class="game-card">
+        <div class="game-thumb c1">
+          <div class="game-num">GAME 01</div>
+          <video class="game-video-slot show" src="media/masha.mp4" autoplay muted loop></video>
+          <!-- Или изображение: <img class="game-video-slot show" src="game1.jpg" alt=""> -->
+          <div class="game-play-btn">▶</div>
+        </div>
+        <div class="game-body">
+          <div class="game-tag">Roblox ·</div>
+          <div class="game-name">Игра 1</div>
+          <div class="game-desc">Описание игры</div>
+          <div class="upload-hint">📹 Разрабатывал общий дизайн и концепцию игры в Roblox, создавая атмосферу, визуальный стиль и игровой мир проекта.</div>
+          <div class="game-footer" style="margin-top:12px;">
+            <div class="game-author">Автор: <strong>Маша</strong></div>
+            <a href="#" class="game-link">Смотреть ▶</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game 2 -->
+      <div class="game-card">
+        <div class="game-thumb c2">
+          <div class="game-num">GAME 02</div>
+          <iframe
+            class="game-video-slot youtube-video-slot show"
+            src="https://www.youtube.com/embed/r1LpBaklgTg?start=0&end=30&autoplay=1&mute=1&loop=1&playlist=r1LpBaklgTg&controls=0&rel=0&playsinline=1"
+            title="Видео игры 2 на Roblox"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen></iframe>
+        </div>
+        <div class="game-body">
+          <div class="game-tag">Roblox · Экшн</div>
+          <div class="game-name">Игра 2</div>
+          <div class="game-desc">Описание игры - что нужно делать, в чем цель, чем она интересна.</div>
+          <div class="upload-hint">📹 Фрагмент видео игры второго разработчика автоматически запускается без звука.</div>
+          <div class="game-footer" style="margin-top:12px;">
+            <div class="game-author">Автор: <strong>Имя</strong></div>
+            <a href="https://www.youtube.com/watch?v=r1LpBaklgTg&t=0s" class="game-link" target="_blank" rel="noopener noreferrer">Смотреть ▶</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game 3 -->
+      <div class="game-card">
+        <div class="game-thumb c3">
+          <div class="game-num">GAME 03</div>
+          <iframe
+            class="game-video-slot youtube-video-slot show"
+            src="https://www.youtube.com/embed/mlzYQtS98aY?start=0&end=30&autoplay=1&mute=1&loop=1&playlist=mlzYQtS98aY&controls=0&rel=0&playsinline=1"
+            title="Видео игры 3 на Roblox"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen></iframe>
+        </div>
+        <div class="game-body">
+          <div class="game-tag">Roblox · Стратегия</div>
+          <div class="game-name">Игра 3</div>
+          <div class="game-desc">Описание игры - что нужно делать, в чем цель, чем она интересна.</div>
+          <div class="upload-hint">📹 Фрагмент видео игры третьего разработчика автоматически запускается без звука.</div>
+          <div class="game-footer" style="margin-top:12px;">
+            <div class="game-author">Автор: <strong>Имя</strong></div>
+            <a href="https://www.youtube.com/watch?v=mlzYQtS98aY&t=0s" class="game-link" target="_blank" rel="noopener noreferrer">Смотреть ▶</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game 4 -->
+      <div class="game-card">
+        <div class="game-thumb c4">
+          <div class="game-num">GAME 04</div>
+          <iframe
+            class="game-video-slot youtube-video-slot show"
+            src="https://www.youtube.com/embed/6ctLNfSqQdg?start=31&end=61&autoplay=1&mute=1&loop=1&playlist=6ctLNfSqQdg&controls=0&rel=0&playsinline=1"
+            title="Видео игры 4 на Roblox"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen></iframe>
+        </div>
+        <div class="game-body">
+          <div class="game-tag">Roblox · Гонки</div>
+          <div class="game-name">Игра 4</div>
+          <div class="game-desc">Описание игры - что нужно делать, в чем цель, чем она интересна.</div>
+          <div class="upload-hint">📹 Фрагмент видео игры четвертого разработчика автоматически запускается без звука.</div>
+          <div class="game-footer" style="margin-top:12px;">
+            <div class="game-author">Автор: <strong>Имя</strong></div>
+            <a href="https://www.youtube.com/watch?v=6ctLNfSqQdg&t=31s" class="game-link" target="_blank" rel="noopener noreferrer">Смотреть ▶</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game 5 -->
+      <div class="game-card">
+        <div class="game-thumb c5">
+          <div class="game-num">GAME 05</div>
+          <video class="game-video-slot show" src="media/dima.mp4" autoplay muted loop></video>
+          <div class="game-play-btn">▶</div>
+        </div>
+        <div class="game-body">
+          <div class="game-tag">Scratch ·</div>
+          <div class="game-name">Игра 5</div>
+          <div class="game-desc">Описание игры</div>
+          <div class="upload-hint">📹 Создавал проекты в Scratch, разрабатывал игровую логику, анимации и интерфейс, работал над визуальным оформлением и механиками игры.</div>
+          <div class="game-footer" style="margin-top:12px;">
+            <div class="game-author">Автор: <strong>Дима</strong></div>
+            <a href="#" class="game-link">Играть ▶</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team-s" id="team">
+  <div class="si">
+    <div class="sec-tag">Команда</div>
+    <h2 class="sec-title">Нас <span>пятеро</span> 👾</h2>
+    <p class="sec-desc">Каждый сделал свою игру - все равны в команде BLOCK5.</p>
+
+    <!-- Общее фото команды -->
+    <div style="width:50%; margin:48px auto 36px; border-radius:16px; overflow:hidden; background:linear-gradient(135deg,#131625,#1e2440); border:2px solid var(--border); display:flex; align-items:center; justify-content:center; min-height:320px; position:relative;">
+      <img src="media/team.png" alt="Команда BLOCK5" style="width:100%;height:auto;max-height:none;object-fit:contain;display:block;">
+    </div>
+
+    <!-- Карточки участников — только описание -->
+    <div class="team-grid">
+
+      <div class="team-card">
+        <div class="team-body" style="padding:22px;">
+          <div class="team-name">Игрок 1</div>
+          <div class="team-role r1">Game Dev</div>
+          <div class="team-desc">Сделал Игру 1. Любит приключения и квесты.</div>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-body" style="padding:22px;">
+          <div class="team-name">Игрок 2</div>
+          <div class="team-role r2">Game Dev</div>
+          <div class="team-desc">Сделал Игру 2. Любит экшн и скорость.</div>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-body" style="padding:22px;">
+          <div class="team-name">Игрок 3</div>
+          <div class="team-role r3">Game Dev</div>
+          <div class="team-desc">Сделал Игру 3. Любит строить и создавать.</div>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-body" style="padding:22px;">
+          <div class="team-name">Игрок 4</div>
+          <div class="team-role r4">Game Dev</div>
+          <div class="team-desc">Сделал Игру 4. Любит гонки и скорость.</div>
+        </div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-body" style="padding:22px;">
+          <div class="team-name">Игрок 5</div>
+          <div class="team-role r5">Game Dev</div>
+          <div class="team-desc">Сделал Игру 5. Любит загадки и головоломки.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-s" id="about">
+  <div class="si">
+    <div class="about-inner">
+      <div class="about-visual">
+        <div class="about-logo-big">
+          <div class="big-logo-block">
+            <span style="background:var(--blue);"></span>
+            <span style="background:var(--red);"></span>
+            <span style="background:var(--yellow);"></span>
+            <span style="background:var(--green);"></span>
+          </div>
+        </div>
+        <div class="about-title">BLOCK5</div>
+        <div class="about-sub">Game Studio · Батуми · 2026</div>
+      </div>
+
+      <div>
+        <div class="sec-tag">О студии</div>
+        <h2 class="sec-title">Почему <span>BLOCK5?</span></h2>
+        <div>
+          <p class="about-text" style="font-size:15px;color:var(--muted);line-height:1.85;margin-bottom:14px;">BLOCK - потому что Roblox строится из блоков, как и все, что мы делаем. 5 - нас ровно пятеро, и каждый равен. Вместе мы BLOCK5.</p>
+          <p class="about-text" style="font-size:15px;color:var(--muted);line-height:1.85;margin-bottom:14px;">Мы ученики 3 класса IntellectumSchool Батуми. Наш IT-проект — сделать настоящие игры на Roblox и показать, что даже в 3 классе можно быть разработчиком.</p>
+        </div>
+        <div class="vals">
+          <div class="val"><div class="val-icon">🎮</div><div><div class="val-title">Игры прежде всего</div><div class="val-desc">Мы делаем игры, в которые сами хотим играть.</div></div></div>
+          <div class="val"><div class="val-icon">👾</div><div><div class="val-title">Каждый - разработчик</div><div class="val-desc">Нет директора - все пятеро равны.</div></div></div>
+          <div class="val"><div class="val-icon">🚀</div><div><div class="val-title">Учимся делая</div><div class="val-desc">Лучший способ учиться - создавать.</div></div></div>
+          <div class="val"><div class="val-icon">🏆</div><div><div class="val-title">Батуми гордится</div><div class="val-desc">Мы - школьная игровая студия нашего города.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">
+    <div class="footer-logo-block">
+      <span style="background:var(--blue);"></span>
+      <span style="background:var(--red);"></span>
+      <span style="background:var(--yellow);"></span>
+      <span style="background:var(--green);"></span>
+    </div>
+    <span class="footer-name">BLOCK<span>5</span></span>
+  </div>
+  <p>Школьный IT-проект · IntellectumSchool · Батуми · 2026</p>
+  <p>5 разработчиков · 5 игр · 1 студия 🎮</p>
+</footer>
+
+<script>
+// Floating pixel cubes
+var colors = ['#2563eb','#ef4444','#fbbf24','#22c55e','#a855f7','#06b6d4'];
+var container = document.getElementById('cubes');
+for (var i = 0; i < 20; i++) {
+  var c = document.createElement('div');
+  c.className = 'cube';
+  var size = 8 + Math.random() * 16;
+  var color = colors[Math.floor(Math.random() * colors.length)];
+  var dur = 8 + Math.random() * 10;
+  var delay = Math.random() * 8;
+  c.style.cssText = [
+    'left:' + Math.random()*100 + '%',
+    'bottom:-20px',
+    'width:' + size + 'px',
+    'height:' + size + 'px',
+    'background:' + color,
+    'animation-duration:' + dur + 's',
+    'animation-delay:' + delay + 's',
+    'opacity:0.4'
+  ].join(';');
+  container.appendChild(c);
+}
+</script>
+</body>
+</html>
