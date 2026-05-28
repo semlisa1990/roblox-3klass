@@ -488,7 +488,9 @@ footer p { font-size:12px; color:var(--muted); }
       <div class="game-card">
         <div class="game-thumb c1">
           <div class="game-num">GAME 01</div>
-          <video class="game-video-slot show" src="media/masha.mp4" autoplay muted loop></video>
+          <video class="game-video-slot show" autoplay muted loop playsinline preload="metadata">
+            <source src="media/masha.mp4" type="video/mp4">
+          </video>
           <!-- Или изображение: <img class="game-video-slot show" src="game1.jpg" alt=""> -->
           <div class="game-play-btn">▶</div>
         </div>
@@ -499,7 +501,7 @@ footer p { font-size:12px; color:var(--muted); }
           <div class="upload-hint">📹 Разрабатывал общий дизайн и концепцию игры в Roblox, создавая атмосферу, визуальный стиль и игровой мир проекта.</div>
           <div class="game-footer" style="margin-top:12px;">
             <div class="game-author">Автор: <strong>Маша</strong></div>
-            <a href="#" class="game-link">Смотреть ▶</a>
+            <a href="media/masha.mp4" class="game-link" target="_blank" rel="noopener noreferrer">Смотреть ▶</a>
           </div>
         </div>
       </div>
@@ -580,7 +582,9 @@ footer p { font-size:12px; color:var(--muted); }
       <div class="game-card">
         <div class="game-thumb c5">
           <div class="game-num">GAME 05</div>
-          <video class="game-video-slot show" src="media/dima.mp4" autoplay muted loop></video>
+          <video class="game-video-slot show" autoplay muted loop playsinline preload="metadata">
+            <source src="media/dima.mp4" type="video/mp4">
+          </video>
           <div class="game-play-btn">▶</div>
         </div>
         <div class="game-body">
@@ -590,7 +594,7 @@ footer p { font-size:12px; color:var(--muted); }
           <div class="upload-hint">📹 Создавал проекты в Scratch, разрабатывал игровую логику, анимации и интерфейс, работал над визуальным оформлением и механиками игры.</div>
           <div class="game-footer" style="margin-top:12px;">
             <div class="game-author">Автор: <strong>Дима</strong></div>
-            <a href="#" class="game-link">Играть ▶</a>
+            <a href="media/dima.mp4" class="game-link" target="_blank" rel="noopener noreferrer">Смотреть ▶</a>
           </div>
         </div>
       </div>
